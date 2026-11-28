@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>眼动打字 · seeso4keyboard</title>
+  <link rel="stylesheet" href="keyboard.css">
+  <script defer src="gaze.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="heading">
+      <h1>眼动打字</h1>
+      <p>在同一个键上停留 650 毫秒即可输入。离开键位后可再次输入。</p>
+    </header>
+
+    <div class="controls">
+      <button type="button" class="primary" id="play-demo">播放示例</button>
+      <button type="button" id="open-csv">回放 CSV</button>
+      <input type="file" id="csv-file" accept=".csv,text/csv" hidden>
+      <button type="button" id="simulate">鼠标模拟</button>
+      <button type="button" id="connect-live" hidden>连接实时视线</button>
+    </div>
+    <p id="status" class="status" role="status">鼠标模拟。把指针停在键位上。</p>
+
+    <section class="transcript-panel" aria-labelledby="transcript-label">
+      <div class="transcript-heading">
+        <h2 id="transcript-label">输入文本</h2>
+        <button type="button" id="clear">清空</button>
+      </div>
+      <output id="transcript" aria-labelledby="transcript-label"></output>
+    </section>
+
+    <section class="keyboard-panel" id="keyboard-panel" aria-label="眼动键盘">
+      <div id="keyboard"></div>
+      <span id="gaze-dot" class="gaze-dot" aria-hidden="true" hidden></span>
+    </section>
+
+    <details class="screen-settings">
+      <summary>CSV 和实时视线坐标</summary>
+      <p>填写 SeeSo 采集时的屏幕像素尺寸。实时模式会在同一显示器上全屏打开键盘。</p>
+      <div class="dimensions">
+        <label>宽度 <input type="number" id="screen-width" min="1" step="1" inputmode="numeric"></label>
+        <label>高度 <input type="number" id="screen-height" min="1" step="1" inputmode="numeric"></label>
+      </div>
+    </details>
+  </main>
+</body>
+</html>
