@@ -36,8 +36,9 @@ namespace sample
         {
             std::vector<std::string> row;
             row.resize(4);
-            long long timestamp_ms = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::system_clock::now().time_since_epoch()).count();
-            row[0] = std::to_string(timestamp_ms);
+            const auto callback_time_us = std::chrono::duration_cast<std::chrono::microseconds>(
+                std::chrono::system_clock::now().time_since_epoch()).count();
+            row[0] = std::to_string(callback_time_us);
             row[1] = std::to_string(timestamp);
             row[2] = std::to_string(x);
             row[3] = std::to_string(y);

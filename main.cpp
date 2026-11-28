@@ -4,6 +4,7 @@
 #include <string>
 #include <vector>
 #include <thread>
+#include <chrono>
 #include <stdexcept>
 #include <memory>
 
@@ -16,7 +17,6 @@
 #include "view.h"
 #include "camera_thread.h"
 
-const char* user="xiaoshe";
 // This project is a GUI(using OpenCV) example using SeeSo SDK
 // See https://docs.seeso.io/docs for more information
 
@@ -136,7 +136,6 @@ int main()
             //save calibration data to file
             using namespace std;
             ofstream f("calibration_data.txt",ios::trunc);
-//            f<<user<<endl;
             for(float i : data){
                 f<<i<<"\n";
             }

@@ -21,7 +21,7 @@ class signal;
 
 class slot_base {
  public:
-  ~slot_base() = default;
+  virtual ~slot_base() = default;
   virtual void expire() = 0;
 };
 
